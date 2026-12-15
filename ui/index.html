@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: rgba(14, 14, 18, 0.78);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, sans-serif;
+    overflow: hidden;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.25),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+    position: relative;
+  }
+
+  /* Ambient Aurora Mesh Background */
+  .aurora {
+    position: absolute;
+    inset: -40%;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.18), transparent 45%),
+      radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.14), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.12), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  /* Siri / Apple Intelligence Bottom Wave */
+  .siri-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9, #34d399, #38bdf8);
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease, height 0.3s ease;
+    animation: flowWave 2s linear infinite;
+    z-index: 10;
+  }
+  body.active .siri-wave {
+    opacity: 1;
+    height: 5px;
+  }
+  @keyframes flowWave {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* Compact Sleek Island Header */
+  .pill {
+    position: relative; z-index: 2;
+    height: 40px;
+    padding: 0 12px 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    -webkit-app-region: drag;
+    cursor: grab;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  /* 3D Luminous Core Sphere */
+  .core-orb {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #6ee7b7, #059669);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  body.active .core-orb {
+    background: radial-gradient(circle at 30% 30%, #93c5fd, #6366f1);
+    box-shadow: 0 0 16px rgba(129, 140, 248, 0.95);
+    transform: scale(1.2);
+  }
+
+  .brand-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    -webkit-app-region: no-drag;
+  }
+
+  .glass-btn {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f4f4f5;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.08);
+  }
+  .glass-btn.rec {
+    background: rgba(239, 68, 68, 0.28);
+    border-color: #f87171;
+    color: #fca5a5;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.5);
+  }
+  .glass-btn.close:hover {
+    background: rgba(239, 68, 68, 0.85);
+    border-color: transparent;
+  }
+
+  /* Expanded Glass Card Body */
+  .panel {
+    position: relative; z-index: 2;
+    display: none;
+    flex-direction: column;
+    height: calc(100vh - 40px);
+    padding: 6px 14px 14px;
+  }
+  body.open .panel { display: flex; }
+
+  /* Bento-style Mini Quick Grid */
+  .bento-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .bento-item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 7px 4px;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #e4e4e7;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .bento-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  /* Messages Area */
+  .feed {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    user-select: text;
+    padding: 2px 3px;
+  }
+  .feed::-webkit-scrollbar { width: 2.5px; }
+  .feed::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 99px; }
+
+  .msg {
+    font-size: 12.5px;
+    line-height: 1.55;
+    white-space: pre-wrap; unicode-bidi: plaintext;
+    max-width: 90%;
+    animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 100%);
+    color: #09090b;
+    padding: 8px 13px;
+    border-radius: 16px 16px 4px 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .sys {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    padding: 9px 13px;
+    border-radius: 16px 16px 16px 4px;
+    color: #fafafa;
+  }
+
+  .cbox { margin-top: 8px; display: flex; gap: 6px; }
+  .cyes { background: #fff; color: #09090b; border: none; padding: 4px 11px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .cno { background: rgba(255,255,255,0.08); color: #e4e4e7; border: 1px solid rgba(255,255,255,0.15); padding: 4px 9px; border-radius: 8px; font-size: 11px; cursor: pointer; }
+
+  /* Floating Glass Input Capsule */
+  .dock {
+    margin-top: 9px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 99px;
+    padding: 4px 5px 4px 14px;
+    transition: all 0.2s ease;
+  }
+  .dock:focus-within {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .dock input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: #fff; font-size: 12.5px;
+  }
+  .dock input::placeholder { color: rgba(255, 255, 255, 0.45); }
+
+  .send-pill {
+    width: 26px; height: 26px;
+    border-radius: 50%; border: none;
+    background: #ffffff; color: #09090b;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .send-pill:hover { transform: scale(1.08); }
+</style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="siri-wave"></div>
+
+  <div class="pill" ondblclick="toggle()">
+    <div class="brand">
+      <div class="core-orb"></div>
+      <span class="brand-name">ABED</span>
+    </div>
+    <div class="controls">
+      <button class="glass-btn" id="mic" onclick="voice()" title="Voice (Alt+Space)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        </svg>
+      </button>
+            <button class="glass-btn" id="mutebtn" onclick="toggleMute()" title="Mute/Unmute">
+        <svg id="muteSvg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+      </button>      <button class="glass-btn" id="exp" onclick="toggle()" title="Expand">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <button class="glass-btn close" onclick="pywebview.api.close_window()" title="Close">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bento-bar">
+      <div class="bento-item" onclick="q('shufle shu l-baramej yalli 3am te5od ram')">RAM</div>
+      <div class="bento-item" onclick="q('ballesh jalsit dirase')">Focus</div>
+      <div class="bento-item" onclick="q('5allaset dirase')">Quiz</div>
+      <div class="bento-item" onclick="q('ratteble folder l downloads')">Clean</div>
+    </div>
+    <div class="feed" id="feed">
+      <div class="msg sys">جاهز عبد. اضغط Alt + Space أو زر المايك واحكي معي.</div>
+    </div>
+    <div class="dock">
+      <input id="inp" placeholder="Ask ABED..." onkeydown="if(event.key==='Enter')send()" />
+      <button class="send-pill" onclick="send()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+<script>
+  let openState = false, isRecording = false;
+  const feed = document.getElementById('feed'), inp = document.getElementById('inp');
+
+  async function setOpen(s) {
+    openState = s;
+    document.body.classList.toggle('open', s);
+    document.getElementById('exp').style.transform = s ? 'rotate(180deg)' : 'rotate(0deg)';
+    await pywebview.api.resize_island(s);
+    if (s) setTimeout(() => inp.focus(), 100);
+  }
+  function toggle() { setOpen(!openState); }
+  async function toggleMute() {
+    const muted = await pywebview.api.toggle_mute();
+    const btn = document.getElementById('mutebtn');
+    btn.style.opacity = muted ? '0.4' : '1';
+  }
+
+  function add(cls, text, act=null, tgt='') {
+    const d = document.createElement('div'); d.className = 'msg ' + cls;
+    const b = document.createElement('div'); b.textContent = text; d.appendChild(b);
+    if (act) {
+      const box = document.createElement('div'); box.className='cbox';
+      const y = document.createElement('button'); y.className='cyes'; y.textContent='Confirm';
+      y.onclick = async () => { box.remove(); add('sys', await pywebview.api.execute_confirmed(act, tgt)); };
+      const n = document.createElement('button'); n.className='cno'; n.textContent='Cancel';
+      n.onclick = () => box.remove();
+      box.append(y, n); d.appendChild(box);
+    }
+    feed.appendChild(d); feed.scrollTop = feed.scrollHeight;
+  }
+
+  function q(t) { inp.value = t; send(); }
+
+  async function send() {
+    const t = inp.value.trim(); if (!t) return;
+    if (!openState) await setOpen(true);
+    inp.value = ''; add('user', t);
+    document.body.classList.add('active');
+    const r = await pywebview.api.process_prompt(t);
+    document.body.classList.remove('active');
+    add('sys', r.text, r.confirm_action, r.target);
+  }
+
+  async function voice() {
+    const btn = document.getElementById('mic');
+    if (!isRecording) {
+      isRecording = true;
+      btn.classList.add('rec');
+      document.body.classList.add('active');
+      if (!openState) await setOpen(true);
+      await pywebview.api.start_voice();
+    } else {
+      isRecording = false;
+      btn.classList.remove('rec');
+      const spoken = await pywebview.api.stop_voice();
+      document.body.classList.remove('active');
+      if (spoken && spoken.trim().length > 1) { inp.value = spoken; send(); }
+      else { add('sys', 'ما سمعت شي واضح.'); }
+    }
+  }
+</script>
+</body>
+</html>
