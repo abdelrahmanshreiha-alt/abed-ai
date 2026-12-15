@@ -1,4 +1,4 @@
-# ABED - Hybrid Edge-Cloud AI Desktop Companion
+﻿# ABED - Hybrid Edge-Cloud AI Desktop Companion
 
 Lightweight Windows AI desktop assistant combining local CPU-only semantic screen memory (winocr + fastembed ONNX + SQLite) with Groq LLM reasoning, FastAPI backend, and bilingual voice control (Alt+Space).
 
